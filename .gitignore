@@ -5,3 +5,5 @@
 /dataset.zip
 *.zip
 /.idea/
+
+/data/
