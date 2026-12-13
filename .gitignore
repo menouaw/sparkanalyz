@@ -1,0 +1,7 @@
+
+.venv/
+
+# Données locales et configuration PyCharm
+/dataset.zip
+*.zip
+/.idea/
