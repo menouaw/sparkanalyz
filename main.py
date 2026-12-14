@@ -7,6 +7,7 @@ os.environ.setdefault("HADOOP_HOME", r"C:\hadoop")
 os.environ["PATH"] = os.environ["HADOOP_HOME"] + r"\bin;" + os.environ["PATH"]
 
 from pyspark.sql import SparkSession
+from pyspark.sql.functions import regexp_extract
 
 spark = SparkSession.builder.master("local[*]").appName("LectureImages").getOrCreate()
 
@@ -17,8 +18,10 @@ images = (
     .load("data/Crack_Dataset")
 )
 
+images = images.withColumn("etiquette", regexp_extract("path", r"/([^/]+)/[^/]+$", 1))
+
 images.printSchema()
 print("Nombre d'images :", images.count())
-images.select("path", "length").show(5, truncate=False)
+images.select("path", "etiquette").show(5, truncate=False)
 
 spark.stop()
