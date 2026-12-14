@@ -23,5 +23,6 @@ images = images.withColumn("etiquette", regexp_extract("path", r"/([^/]+)/[^/]+$
 images.printSchema()
 print("Nombre d'images :", images.count())
 images.select("path", "etiquette").show(5, truncate=False)
+images.groupBy("etiquette").count().orderBy("etiquette").show()
 
 spark.stop()
